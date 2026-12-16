@@ -1,93 +1,111 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "pug",
   "rules": {
     "source_file": {
-      "type": "REPEAT",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "conditional"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "comment"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "script_block"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "tag"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "doctype"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "unbuffered_code"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "buffered_code"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "unescaped_buffered_code"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "case"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "pipe"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "filter"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "block_definition"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "block_append"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "block_prepend"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "extends"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "mixin_definition"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "mixin_use"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "each"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "while"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "include"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_base_indent"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "conditional"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "comment"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "script_block"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "tag"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "doctype"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "unbuffered_code"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "buffered_code"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "unescaped_buffered_code"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "case"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "pipe"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "filter"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "block_definition"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "block_append"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "block_prepend"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "extends"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "mixin_definition"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "mixin_use"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "each"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "while"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "include"
+              }
+            ]
           }
-        ]
-      }
+        }
+      ]
     },
     "doctype": {
       "type": "SEQ",
@@ -1903,50 +1921,67 @@
       }
     },
     "_comment_not_first_line": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "//"
-            },
-            {
-              "type": "STRING",
-              "value": "//-"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_indent"
-        },
-        {
-          "type": "REPEAT1",
-          "content": {
-            "type": "SEQ",
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_comment_content"
+                "type": "STRING",
+                "value": "//"
               },
               {
-                "type": "SYMBOL",
-                "name": "_newline"
+                "type": "STRING",
+                "value": "//-"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_newline"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_indent"
+                  },
+                  {
+                    "type": "REPEAT1",
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_comment_content"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "_newline"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_dedent"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
               }
             ]
           }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_dedent"
-        }
-      ]
+        ]
+      }
     },
     "tag_name": {
       "type": "PATTERN",
@@ -1954,7 +1989,8 @@
     },
     "class": {
       "type": "PATTERN",
-      "value": "\\.[_a-z0-9\\-]*[_a-zA-Z][_a-zA-Z0-9\\-]*"
+      "value": "\\.[_a-z0-9\\-]*[_a-zA-Z][_a-zA-Z0-9\\-]*",
+      "flags": "i"
     },
     "id": {
       "type": "PATTERN",
@@ -2408,9 +2444,13 @@
     {
       "type": "SYMBOL",
       "name": "_dedent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_base_indent"
     }
   ],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-

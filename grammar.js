@@ -13,9 +13,9 @@
 // TODO: rework regexes. There are too many different regexes that all handle different special cases.
 module.exports = grammar({
   name: "pug",
-  externals: ($) => [$._newline, $._indent, $._dedent],
+  externals: ($) => [$._newline, $._indent, $._dedent, $._base_indent],
   rules: {
-    source_file: ($) => repeat(
+    source_file: ($) => seq(optional($._base_indent), repeat(
       choice(
         $.conditional,
         $.comment,
@@ -38,7 +38,7 @@ module.exports = grammar({
         $.while,
         $.include,
       ),
-    ),
+    )),
     doctype: ($) =>
       seq(
         "doctype", 
@@ -535,17 +535,23 @@ module.exports = grammar({
         ),
       ),
     _comment_not_first_line: ($) =>
-      seq(
-        choice("//", "//-"),
-        $._newline,
-        $._indent,
-        repeat1(
-          seq(
-            $._comment_content,
-            $._newline,
+      prec.left(
+        seq(
+          choice("//", "//-"),
+          $._newline,
+          optional(
+            seq(
+              $._indent,
+              repeat1(
+                seq(
+                  $._comment_content,
+                  $._newline,
+                ),
+              ),
+              $._dedent,
+            ),
           ),
         ),
-        $._dedent,
       ),
 
     tag_name: () => /\w(?:[-\w]*\w)?/,

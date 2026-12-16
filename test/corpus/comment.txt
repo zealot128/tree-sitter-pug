@@ -70,3 +70,109 @@ tag
       (comment)))
   (tag
     (tag_name)))
+
+========================
+Comment before a tag when everything is indented
+========================
+
+  //- Some comment
+  tag
+    child
+
+---
+
+(source_file
+  (comment)
+  (tag
+    (tag_name)
+    (children
+      (tag
+        (tag_name)))))
+
+========================
+Multiline comment when everything is indented
+========================
+
+  // Some comment
+    that goes on
+  tag
+  //-
+    Comment
+  tag
+
+---
+
+(source_file
+  (comment)
+  (tag
+    (tag_name))
+  (comment)
+  (tag
+    (tag_name)))
+
+========================
+Comment after a nested tag when everything is indented
+========================
+
+  tag
+    child
+  // Some comment
+
+  tag
+
+---
+
+(source_file
+  (tag
+    (tag_name)
+    (children
+      (tag
+        (tag_name))))
+  (comment)
+  (tag
+    (tag_name)))
+
+========================
+First line deeper than the rest
+========================
+
+    tag
+  // Some comment
+  tag
+    child
+
+---
+
+(source_file
+  (tag
+    (tag_name))
+  (comment)
+  (tag
+    (tag_name)
+    (children
+      (tag
+        (tag_name)))))
+
+========================
+Empty comment
+========================
+
+//- Some comment
+//-
+//- Another comment
+tag
+  //
+  child
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (tag
+    (tag_name)
+    (children
+      (comment)
+      (tag
+        (tag_name)))))
