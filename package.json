@@ -4,18 +4,18 @@
   "description": "",
   "main": "bindings/node",
   "scripts": {
-    "generate": "tree-sitter generate",
+    "generate": "tree-sitter generate --abi 14",
     "parse": "tree-sitter parse",
-    "test": "tree-sitter generate && tree-sitter test"
+    "test": "npm run generate && tree-sitter test"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "nan": "^2.14.1"
+    "nan": "^2.30.0"
   },
   "devDependencies": {
     "prettier": "^2.3.2",
-    "tree-sitter-cli": "^0.20.7"
+    "tree-sitter-cli": "^0.27.3"
   },
   "tree-sitter": [
     {
